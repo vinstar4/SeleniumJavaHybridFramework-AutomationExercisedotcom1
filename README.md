@@ -1,125 +1,97 @@
-# Java Selenium Automation Framework
+# Automation Exercise - Selenium Test Framework
 
-A Hybrid Selenium Automation Framework built using **Java**, **Selenium WebDriver**, **TestNG**, and **Maven** for automating the test cases available on **Automation Exercise**.
+UI tests for [automationexercise.com](https://automationexercise.com) written in **Java 21**, **Selenium 4**, **TestNG** and **Maven**, using the **Page Object Model**.
 
-This framework is extended from:
-
-> https://github.com/vinstar4/JavaSeleniumHybridFramework
-
-The project follows the **Page Object Model (POM)** design pattern and aims to provide a clean, maintainable, and scalable automation framework.
-
-For the framework architecture, project structure, and design philosophy, please refer to the original repository linked above.
+Extended from: https://github.com/vinstar4/JavaSeleniumHybridFramework
 
 ---
 
-# Tech Stack
+## Project structure
 
-* Java
-* Selenium WebDriver
-* TestNG
-* Maven
-* Page Object Model (POM)
-* Apache POI
-* Extent Reports
-* Git & GitHub
+```
+src/main/java/com/automationexercise/
+    core/         DriverFactory (starts/stops the browser), BasePage (shared actions), Config (reads settings)
+    pages/        One class per page: HomePage, LoginPage, SignupPage, ProductsPage, CartPage, ...
+    components/   Parts shown on every page: Header (top menu), Footer (subscription form)
+    utils/        AdBlocker (keeps Google ads out of the way), ScreenshotUtil
 
----
+src/test/java/com/automationexercise/
+    base/         BaseTest - opens/closes the browser; account setup and cleanup helpers
+    listeners/    ReportListener - adds screenshots and logs to the report
+    tests/        TC01_... to TC13_... - one class per Automation Exercise test case
 
-# Features
+src/test/resources/
+    config.properties     All settings (browser, timeouts, ad blocking, screenshots)
+    chaintest.properties  Report settings
+    testdata/             Files used by tests (e.g. upload for TC06)
 
-* Page Object Model (POM)
-* Reusable BasePage methods
-* Explicit Waits
-* Extent Reporting
-* TestNG Execution
-* Maven Build Support
-* Configurable Browser Execution
-* Utility Classes
-* Screenshot Support
-
----
-
-# Test Cases Implemented
-
-* **Test Case 1:** Register User
-* **Test Case 2:** Login User with Correct Credentials
-* **Test Case 3:** Login User with Incorrect Credentials
-* **Test Case 4:** Logout User
-* **Test Case 5:** Register User with Existing Email
-* **Test Case 6:** Contact Us Form
-* **Test Case 7:** Verify Test Cases Page
-* **Test Case 8:** Verify All Products and Product Detail Page
-* **Test Case 9:** Search Product
-* **Test Case 10:** Verify Subscription in Home Page
-* **Test Case 11:** Verify Subscription in Cart Page
-* **Test Case 12:** Add Products in Cart
-
----
-
-# Running the Project
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
+testng.xml        The list of tests that `mvn test` runs
+reports/          Generated: HTML report and screenshots (not committed)
 ```
 
-Navigate to the project directory:
+## How a test reads
 
-```bash
-cd <project-folder>
+Every test follows the steps of the matching test case on the website, with one comment per step:
+
+```java
+// Step 4: Click on 'Signup / Login' button
+header.clickSignupLogin();
+
+// Step 5: Verify 'Login to your account' is visible
+Assert.assertEquals(loginPage.getLoginHeading(), "Login to your account");
 ```
 
-Execute the tests:
+Tests that need an account (TC02, TC04, TC05) create a fresh one first and delete it afterwards, so they never depend on existing data on the website.
+
+## Running the tests
 
 ```bash
-mvn clean test
+mvn clean test                                  # all tests in testng.xml
+mvn test -Dtest=TC13_ProductQuantityInCartTest  # a single test
+mvn test -Dbrowser=firefox -Dheadless=true      # override any setting from config.properties
 ```
 
----
+The report is written to `reports/chaintest/Index.html`.
 
-# Test Execution
+## Settings (`src/test/resources/config.properties`)
 
-The project includes a **testng.xml** suite.
+| Setting | Meaning |
+|---|---|
+| `baseUrl` | Website under test |
+| `browser` | `chrome`, `edge`, `firefox` or `brave` |
+| `headless` | Run without a visible browser window |
+| `pageLoadTimeout`, `implicitWait`, `explicitWait` | Timeouts in seconds |
+| `blockAds` | Block Google ad requests |
+| `firefoxAdBlockerXpi` | Path to an ad-blocker add-on for Firefox (see below) |
+| `screenshotOnFailure` / `OnSuccess` / `OnSkip` | Attach a screenshot to the report |
 
-By default:
+## Handling ads
 
-* `pom.xml` is configured to execute the bundled `testng.xml`.
-* The current suite executes the **User Registration** and **Account Deletion** test flow.
+The website shows many Google ads that can cover buttons. `AdBlocker` handles them in two layers:
 
-You are free to:
+1. **Stop ads from loading** - Chrome and Edge block Google ad domains automatically. Brave blocks them by itself. For Firefox, download the uBlock Origin `.xpi` file to `drivers/ublock_origin.xpi`.
+2. **Clean up the rest** - before every click, type or hover, `BasePage` removes ad elements and closes full-screen "vignette" ads. If an ad still covers an element, the click falls back to a JavaScript click.
 
-* Modify `testng.xml` to execute any desired test classes.
-* Create additional TestNG suites.
-* Configure the Maven Surefire Plugin as per your project requirements.
+## Adding a new test
 
-Example:
+1. Add any missing locators and actions to the page class in `pages/` (or `components/` for header/footer).
+2. Create `tests/TCxx_WhatItTestsTest.java` extending `BaseTest`, with one comment per test-case step.
+3. Add the class to `testng.xml`.
 
-```bash
-mvn clean test
-```
+## Test cases implemented
 
----
-
-# Future Enhancements
-
-* Complete the remaining Automation Exercise test cases
-* Cross-browser execution
-* Parallel execution
-* Data-driven testing
-* Jenkins CI integration
-* Docker support
-* GitHub Actions CI
-* Retry Analyzer
-* Browser parameterization
-* Headless execution
-
----
-
-# Acknowledgements
-
-* https://automationexercise.com
-* https://github.com/vinstar4/JavaSeleniumHybridFramework
-* Selenium WebDriver
-* TestNG
-* Apache Maven
+| # | Test |
+|---|---|
+| 1 | Register User |
+| 2 | Login User with correct email and password |
+| 3 | Login User with incorrect email and password |
+| 4 | Logout User |
+| 5 | Register User with existing email |
+| 6 | Contact Us Form |
+| 7 | Verify Test Cases Page |
+| 8 | Verify All Products and product detail page |
+| 9 | Search Product |
+| 10 | Verify Subscription in home page |
+| 11 | Verify Subscription in Cart page |
+| 12 | Add Products in Cart |
+| 13 | Verify Product quantity in Cart |

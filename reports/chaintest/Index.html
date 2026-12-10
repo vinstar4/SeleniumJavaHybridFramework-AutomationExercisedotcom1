@@ -19,9 +19,9 @@
         <span class="ms-3 fs-6">default</span>
       </div>
       <div>
-        <span class="badge badge-outline text-lg"><i class="bi bi-hourglass me-1"></i> 11s</span>
-        <span class="badge badge-outline text-lg"><i class="bi bi-clock me-1 text-success"></i> 2026-06-01 08:36:07 am</span>
-        <span class="badge badge-outline text-lg me-3"><i class="bi bi-clock me-1 text-danger"></i> 2026-06-01 08:36:19 am</span>
+        <span class="badge badge-outline text-lg"><i class="bi bi-hourglass me-1"></i> 1m 50s</span>
+        <span class="badge badge-outline text-lg"><i class="bi bi-clock me-1 text-success"></i> 2026-12-11 01:46:53 am</span>
+        <span class="badge badge-outline text-lg me-3"><i class="bi bi-clock me-1 text-danger"></i> 2026-12-11 01:48:44 am</span>
           <button role="button" id="sys-info" class="btn btn-outline-primary smaller" title="View System Info">
             <i class="bi bi-pc-display-horizontal"></i></button>
         <button role="button" id="shortcuts" class="btn btn-outline-primary smaller" title="Shortcuts">
@@ -46,8 +46,8 @@
                 </div>
               </div>
               <div class="card-footer small">
-                <span id="sp1">0</span> Passed,
-                <span id="sf1">1</span> Failed,
+                <span id="sp1">1</span> Passed,
+                <span id="sf1">0</span> Failed,
                 <span id="ss1">0</span> Skipped
               </div>
             </div>
@@ -63,8 +63,8 @@
                 </div>
               </div>
               <div class="card-footer small">
-                <span id="sp2">0</span> Passed,
-                <span id="sf2">1</span> Failed,
+                <span id="sp2">4</span> Passed,
+                <span id="sf2">0</span> Failed,
                 <span id="ss2">0</span> Skipped
               </div>
             </div>
@@ -80,8 +80,8 @@
                   </div>
                 </div>
                 <div class="card-footer small">
-                  <span id="sp3">0</span> Passed,
-                  <span id="sf3">1</span> Failed,
+                  <span id="sp3">4</span> Passed,
+                  <span id="sf3">0</span> Failed,
                   <span id="ss3">0</span> Skipped
                 </div>
               </div>
@@ -108,89 +108,147 @@
         </div>
       </div>
     </div>
-      <div class="test-container failed">
+      <div class="test-container passed">
         <div class="container">
           <div class="row">
             <div class="col-4">
-              <h6 class="mb-3 testname fs-6 failed">Suite</h6>
+              <h6 class="mb-3 testname fs-6 passed">Automation Exercise</h6>
               <div class="small">
-                <span class="badge badge-outline"><i class="bi bi-hourglass me-1"></i> 10s</span>
+                <span class="badge badge-outline"><i class="bi bi-hourglass me-1"></i> 1m 49s</span>
                 <span class="badge text-bg-info"><i class="bi bi-clock me-1"></i>
-                  2026-06-01 08:36:08 am</span>
+                  2026-12-11 01:46:54 am</span>
                 <span class="badge text-bg-warning"><i class="bi bi-clock me-1"></i>
-                  2026-06-01 08:36:18 am</span>
+                  2026-12-11 01:48:44 am</span>
               </div>
               
             </div>
             <div class="col-8">
-                <div class="card mb-3 result failed">
+                <div class="card mb-3 result passed">
                   <div class="card-body">
                     <div class="d-flex justify-content-between">
                       <div>
-                          <i class="bi bi-exclamation-octagon-fill text-danger"></i>
-                        <span class="fs-6 ms-2">testcases.LoginTest</span>
+                          <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="fs-6 ms-2">com.automationexercise.tests.TC01_RegisterUserTest</span>
                       </div>
                       <div>
-                        <span class="badge text-dark bg-light">5s</span>
+                        <span class="badge text-dark bg-light">21s</span>
                       </div>
                     </div>
                     
   <div class="mt-3 border-top">
-    <div class="leaf failed pb-1 ">
+    <div class="leaf passed pb-1 logs-toggle">
       <div class="d-flex justify-content-between mt-3">
         <div>
-            <i class="bi bi-exclamation-octagon-fill text-danger"></i>
-          <span class="fs-6 ms-2">validLoginTest </span>
+            <i class="bi bi-check-circle-fill text-success"></i>
+          <span class="fs-6 ms-2">registerUser <i role="button" class="bi bi-caret-down-fill text-muted small"></i></span>
         </div>
         <div>
-          <span class="badge text-dark bg-light">2s</span>
+          <span class="badge text-dark bg-light">17s</span>
         </div>
       </div>
-      <p class="desc">This test will cover valid login scenario<br>[admin@email.com, admin@123]</p>
-        <pre class="py-2 mt-2 mb-4">java.lang.AssertionError: expected [true] but found [false]
-	at org.testng.Assert.fail(Assert.java:111)
-	at org.testng.Assert.failNotEquals(Assert.java:1578)
-	at org.testng.Assert.assertTrue(Assert.java:57)
-	at org.testng.Assert.assertTrue(Assert.java:67)
-	at testcases.LoginTest.validLoginTest(LoginTest.java:20)
-	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
-	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
-	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
-	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
-	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
-	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
-	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
-	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
-	at org.testng.TestRunner.privateRun(TestRunner.java:739)
-	at org.testng.TestRunner.run(TestRunner.java:614)
-	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
-	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
-	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
-	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
-	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
-	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
-	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
-	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
-	at org.testng.TestNG.runSuites(TestNG.java:1112)
-	at org.testng.TestNG.run(TestNG.java:1079)
-	at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
-	at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
-	at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
-</pre>
-        <div class="mt-3 logs ">
+      <p class="desc"></p>
+        <div class="mt-3 logs d-none">
           <pre class="pb-0">
-Test Executed - Failed validLoginTest
-Exception Trace expected [true] but found [false]
+PASSED: registerUser
           </pre>
         </div>
-        <div class="row mt-3">
-            <div class="embed col-2 mb-1">
-              <img src="resources/eaddacb2-2492-4698-b9be-bd5c2dd30296.png" />
-            </div>
+    </div>
+  </div>
+
+                  </div>
+                </div>
+                <div class="card mb-3 result passed">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                          <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="fs-6 ms-2">com.automationexercise.tests.TC02_LoginWithValidCredentialsTest</span>
+                      </div>
+                      <div>
+                        <span class="badge text-dark bg-light">20s</span>
+                      </div>
+                    </div>
+                    
+  <div class="mt-3 border-top">
+    <div class="leaf passed pb-1 logs-toggle">
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+            <i class="bi bi-check-circle-fill text-success"></i>
+          <span class="fs-6 ms-2">loginWithValidCredentials <i role="button" class="bi bi-caret-down-fill text-muted small"></i></span>
         </div>
+        <div>
+          <span class="badge text-dark bg-light">17s</span>
+        </div>
+      </div>
+      <p class="desc"></p>
+        <div class="mt-3 logs d-none">
+          <pre class="pb-0">
+PASSED: loginWithValidCredentials
+          </pre>
+        </div>
+    </div>
+  </div>
+
+                  </div>
+                </div>
+                <div class="card mb-3 result passed">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                          <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="fs-6 ms-2">com.automationexercise.tests.TC03_LoginWithInvalidCredentialsTest</span>
+                      </div>
+                      <div>
+                        <span class="badge text-dark bg-light">6s</span>
+                      </div>
+                    </div>
+                    
+  <div class="mt-3 border-top">
+    <div class="leaf passed pb-1 logs-toggle">
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+            <i class="bi bi-check-circle-fill text-success"></i>
+          <span class="fs-6 ms-2">loginWithInvalidCredentials <i role="button" class="bi bi-caret-down-fill text-muted small"></i></span>
+        </div>
+        <div>
+          <span class="badge text-dark bg-light">3s</span>
+        </div>
+      </div>
+      <p class="desc"></p>
+        <div class="mt-3 logs d-none">
+          <pre class="pb-0">
+PASSED: loginWithInvalidCredentials
+          </pre>
+        </div>
+    </div>
+  </div>
+
+                  </div>
+                </div>
+                <div class="card mb-3 result passed">
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                      <div>
+                          <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="fs-6 ms-2">com.automationexercise.tests.TC04_LogoutUserTest</span>
+                      </div>
+                      <div>
+                        <span class="badge text-dark bg-light">54s</span>
+                      </div>
+                    </div>
+                    
+  <div class="mt-3 border-top">
+    <div class="leaf passed pb-1 ">
+      <div class="d-flex justify-content-between mt-3">
+        <div>
+            <i class="bi bi-check-circle-fill text-success"></i>
+          <span class="fs-6 ms-2">logoutUser </span>
+        </div>
+        <div>
+          <span class="badge text-dark bg-light">0ms</span>
+        </div>
+      </div>
+      <p class="desc"></p>
     </div>
   </div>
 
@@ -204,22 +262,22 @@ Exception Trace expected [true] but found [false]
   </div>
 
   <script>
-    const stats1Annotation = {'total': 1, 'passed': 0};
+    const stats1Annotation = {'total': 1, 'passed': 1};
     const stats1 = [
-      { result: 'Passed', count: 0, bg: 'rgb(140, 197, 83)' },
-      { result: 'Failed', count: 1, bg: 'rgb(233,80,113)' },
+      { result: 'Passed', count: 1, bg: 'rgb(140, 197, 83)' },
+      { result: 'Failed', count: 0, bg: 'rgb(233,80,113)' },
       { result: 'Skipped', count: 0, bg: 'rgb(13, 202, 240)' }
     ];
-      const stats2Annotation = {'total': 1, 'passed': 0};
+      const stats2Annotation = {'total': 4, 'passed': 4};
       const stats2 = [
-        { result: 'Passed', count: 0, bg: 'rgb(140, 197, 83)' },
-        { result: 'Failed', count: 1, bg: 'rgb(233,80,113)' },
+        { result: 'Passed', count: 4, bg: 'rgb(140, 197, 83)' },
+        { result: 'Failed', count: 0, bg: 'rgb(233,80,113)' },
         { result: 'Skipped', count: 0, bg: 'rgb(13, 202, 240)' }
       ];
-      const stats3Annotation = {'total': 1, 'passed': 0};
+      const stats3Annotation = {'total': 4, 'passed': 4};
       const stats3 = [
-        { result: 'Passed', count: 0, bg: 'rgb(140, 197, 83)' },
-        { result: 'Failed', count: 1, bg: 'rgb(233,80,113)' },
+        { result: 'Passed', count: 4, bg: 'rgb(140, 197, 83)' },
+        { result: 'Failed', count: 0, bg: 'rgb(233,80,113)' },
         { result: 'Skipped', count: 0, bg: 'rgb(13, 202, 240)' }
       ];
      
@@ -239,15 +297,15 @@ Exception Trace expected [true] but found [false]
               <tbody>
                   <tr>
                     <td>java.version</td>
-                    <td>21.0.8</td>
+                    <td>21.0.9</td>
                   </tr>
                   <tr>
                     <td>java.vm.name</td>
-                    <td>OpenJDK 64-Bit Server VM</td>
+                    <td>Java HotSpot(TM) 64-Bit Server VM</td>
                   </tr>
                   <tr>
                     <td>java.vm.vendor</td>
-                    <td>Eclipse Adoptium</td>
+                    <td>Oracle Corporation</td>
                   </tr>
                   <tr>
                     <td>java.class.version</td>
@@ -255,19 +313,19 @@ Exception Trace expected [true] but found [false]
                   </tr>
                   <tr>
                     <td>java.runtime.name</td>
-                    <td>OpenJDK Runtime Environment</td>
+                    <td>Java(TM) SE Runtime Environment</td>
                   </tr>
                   <tr>
                     <td>os.name</td>
-                    <td>Mac OS X</td>
+                    <td>Windows 11</td>
                   </tr>
                   <tr>
                     <td>os.arch</td>
-                    <td>aarch64</td>
+                    <td>amd64</td>
                   </tr>
                   <tr>
                     <td>os.version</td>
-                    <td>15.7.3</td>
+                    <td>10.0</td>
                   </tr>
               </tbody>
             </table>
