@@ -22,7 +22,6 @@ public class TC12_AddProductsInCartTest extends BaseClass {
 
         // Step 4
         homePage.clickProducts();
-        productsPage.removeAds();
 
         // Step 5
       productsPage.hoverOverFirstProduct();

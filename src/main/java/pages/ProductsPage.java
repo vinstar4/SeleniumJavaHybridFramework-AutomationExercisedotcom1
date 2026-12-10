@@ -5,7 +5,6 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
 
 import base.BasePage;
 
@@ -105,8 +104,7 @@ public class ProductsPage extends BasePage {
     }
     
     public void hoverOverFirstProduct() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(driver.findElement(firstProduct)).perform();
+        hover(firstProduct);
     }
 
     public void clickFirstAddToCart() {
@@ -118,8 +116,7 @@ public class ProductsPage extends BasePage {
     }
 
     public void hoverOverSecondProduct() {
-        Actions actions = new Actions(driver);
-        actions.moveToElement(driver.findElement(secondProduct)).perform();
+        hover(secondProduct);
     }
 
     public void clickSecondAddToCart() {

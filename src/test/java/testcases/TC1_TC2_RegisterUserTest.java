@@ -55,7 +55,6 @@ public class TC1_TC2_RegisterUserTest extends BaseClass {
 		// Step 8: Verify 'ENTER ACCOUNT INFORMATION' is visible
 		SignupPage signupPage = new SignupPage(driver);
 		Assert.assertTrue(signupPage.isSignupPageDisplayed());
-		signupPage.removeAds();
 
 		// Step 9: Fill account information
 		signupPage.selectTitleMr();

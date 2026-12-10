@@ -27,6 +27,24 @@ public class CartPage extends BasePage {
 		return isDisplayed(shoppingCartHeading);
 	}
 
+	public int getCartRowCount() {
+		waitForVisible(cartRows);
+		return driver.findElements(cartRows).size();
+	}
+
+	/** Returns the product name shown in the given cart row (1-based). */
+	public String getProductName(int row) {
+		return waitForVisible(By.xpath("(//tr[contains(@id,'product')])[" + row + "]//td[@class='cart_description']//a"))
+				.getText().trim();
+	}
+
+	/** Returns the quantity shown in the given cart row (1-based). */
+	public int getProductQuantity(int row) {
+		String qty = waitForVisible(By.xpath("(//tr[contains(@id,'product')])[" + row + "]//td[@class='cart_quantity']/button"))
+				.getText().trim();
+		return Integer.parseInt(qty);
+	}
+
 	public boolean areTwoProductsDisplayed() {
 
 		List<WebElement> products = driver.findElements(cartRows);

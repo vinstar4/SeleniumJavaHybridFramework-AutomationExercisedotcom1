@@ -34,6 +34,33 @@ public class ProductDetailsPage extends BasePage {
     private final By brand =
             By.xpath("//p[b[text()='Brand:']]");
 
+    private final By quantityInput =
+            By.id("quantity");
+
+    private final By addToCartButton =
+            By.cssSelector(".product-information button.cart");
+
+    private final By viewCartLink =
+            By.xpath("//div[@id='cartModal']//u[text()='View Cart']");
+
+    // Actions
+
+    public String getProductName() {
+        return waitForVisible(productName).getText().trim();
+    }
+
+    public void setQuantity(int quantity) {
+        type(quantityInput, String.valueOf(quantity));
+    }
+
+    public void clickAddToCart() {
+        click(addToCartButton);
+    }
+
+    public void clickViewCart() {
+        click(viewCartLink);
+    }
+
     // Validation
 
     public boolean isProductDetailsPageDisplayed() {

@@ -123,6 +123,11 @@ public class HomePage extends BasePage {
  public void clickDeleteAccount() {
      click(deleteAccount);
  }
+
+ /** Clicks 'View Product' for the product with the given id on the home page. */
+ public void clickViewProduct(int productId) {
+     click(By.cssSelector("a[href='/product_details/" + productId + "']"));
+ }
  
  
 	
