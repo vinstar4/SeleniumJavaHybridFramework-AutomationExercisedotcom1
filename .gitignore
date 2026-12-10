@@ -49,3 +49,5 @@ Thumbs.db
 
 # Generated files
 dependency-reduced-pom.xml
+# Generated test output (ChainTest report, screenshots)
+reports/
